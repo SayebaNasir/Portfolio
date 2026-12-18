@@ -565,32 +565,84 @@ export default function App() {
             {research.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-indigo-500/40"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 transition hover:border-indigo-500/40"
               >
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
-                    <BookOpen className="h-3 w-3" />
-                    {item.type}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">
-                    {item.period}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-slate-400 mt-3 leading-relaxed">
-                  {item.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-slate-800/80 px-2.5 py-1 text-xs font-mono text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div>
+                  {item.image && (
+                    <div className="relative h-56 w-full overflow-hidden border-b border-slate-800/80 bg-white">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-contain p-2"
+                      />
+                      {item.demoUrl && (
+                        <a
+                          href={item.demoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/40 bg-slate-950/85 px-3 py-1.5 text-xs font-semibold text-indigo-300 backdrop-blur-md transition hover:bg-indigo-500 hover:text-white"
+                        >
+                          Demo / Paper
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="p-6">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
+                        <BookOpen className="h-3 w-3" />
+                        {item.type}
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">
+                        {item.period}
+                      </span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-slate-400 mt-3 leading-relaxed">
+                      {item.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-slate-800/80 px-2.5 py-1 text-xs font-mono text-slate-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {(item.githubUrl || (!item.image && item.demoUrl)) && (
+                      <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-4">
+                        {item.githubUrl && (
+                          <a
+                            href={item.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-indigo-400 transition"
+                          >
+                            <Github className="h-3.5 w-3.5" />
+                            GitHub
+                          </a>
+                        )}
+                        {!item.image && item.demoUrl && (
+                          <a
+                            href={item.demoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition"
+                          >
+                            Demo / Paper
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

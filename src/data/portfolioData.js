@@ -153,6 +153,23 @@ export const projects = [
     tech: ["React", "Vite", "Node.js", "Express", "MongoDB Atlas", "JWT"],
   },
   {
+    title: "Local Event Booking System in 8086 Assembly",
+    period: "Fall 2025",
+    category: "Systems",
+    liveUrl: null,
+    githubUrl: "https://github.com/SayebaNasir/CSE341-MICROPROCESSORS",
+    images: ["/projects/assembly-1.jpg", "/projects/assembly-2.jpg", "/projects/assembly-3.jpg"],
+    summary:
+      "Console-based event booking system written in 8086 Assembly (DOS interrupts, no libraries) and built/run in Emu8086.",
+    highlights: [
+      "Optional admin login with masked password to update ticket prices, ticket limits, and coupon discount %.",
+      "Book up to 5 events (Concerts, Sports, Workshops) with ticket validation and add extras (Parking, Merchandise, VIP).",
+      "Full cart modification: remove events, change quantities, or add/remove extras.",
+      "Auto billing in BDT with 15% group discount on 3+ tickets plus optional coupon code and itemized bill confirmation.",
+    ],
+    tech: ["8086 Assembly", "Emu8086", "DOS Interrupts", "INT 21H"],
+  },
+  {
     title: "Rent A Ride – Vehicle Rental Web Application",
     period: "Summer 2025",
     category: "Full-Stack",
@@ -170,6 +187,7 @@ export const projects = [
     period: "Spring 2025",
     category: "Graphics",
     liveUrl: null,
+    images: ["/projects/rlgl-1.png", "/projects/rlgl-2.png"],
     summary:
       "A 3D game inspired by Mugunghwa from Squid Game built in Python with PyOpenGL and GLUT.",
     highlights: [
@@ -178,21 +196,27 @@ export const projects = [
     tech: ["Python", "PyOpenGL", "GLUT", "3D Graphics"],
   },
   {
-    title: "Local Event Booking System in 8086 Assembly",
-    period: "CSE341",
-    category: "Systems",
+    title: "Anywhere Door – Travel Planning & Database System",
+    period: "Fall 2024",
+    category: "Full-Stack",
     liveUrl: null,
-    githubUrl: "https://github.com/SayebaNasir/CSE341-MICROPROCESSORS",
-    images: ["/projects/assembly-1.jpg", "/projects/assembly-2.jpg", "/projects/assembly-3.jpg"],
-    summary:
-      "Console-based event booking system written in 8086 Assembly (DOS interrupts, no libraries) and built/run in Emu8086.",
-    highlights: [
-      "Optional admin login with masked password to update ticket prices, ticket limits, and coupon discount %.",
-      "Book up to 5 events (Concerts, Sports, Workshops) with ticket validation and add extras (Parking, Merchandise, VIP).",
-      "Full cart modification: remove events, change quantities, or add/remove extras.",
-      "Auto billing in BDT with 15% group discount on 3+ tickets plus optional coupon code and itemized bill confirmation.",
+    images: [
+      "/projects/ad-1.jpg",
+      "/projects/ad-2.jpg",
+      "/projects/ad-3.jpg",
+      "/projects/ad-4.jpg",
+      "/projects/ad-5.jpg",
+      "/projects/ad-6.jpg",
+      "/projects/ad-7.jpg",
     ],
-    tech: ["8086 Assembly", "Emu8086", "DOS Interrupts", "INT 21H"],
+    summary:
+      "Relational database-backed travel planning web application (CSE370) for searching destinations, hotels, restaurants, tourist spots, and transport within budget.",
+    highlights: [
+      "Designed the relational schema diagram and built the user authentication (Sign In, Register, Logout), homepage, destination search, and train listings.",
+      "Implemented MySQL CRUD operations (Selection, Insertion, Deletion) with PHP backend and email validation.",
+      "Included role-based Admin Dashboard for user management alongside filterable Hotels, Restaurants, Tourist Spots, Bus, Train, and Flight pages.",
+    ],
+    tech: ["PHP", "MySQL", "HTML", "CSS", "Database Systems"],
   },
 ];
 
@@ -213,6 +237,17 @@ export const research = [
     description:
       "Compared GloVe with classical ML models against fine-tuned BERT on a dataset of 232,074 Reddit posts. Extending the work with fuzzification on RoBERTa and BanglaBERT and additional Bangla datasets.",
     tags: ["BERT", "RoBERTa", "BanglaBERT", "NLP", "GloVe", "Fuzzification"],
+  },
+  {
+    title: "Analog to Digital to Analog: Signal Conversion and Playback System",
+    type: "Hardware & Signal Processing",
+    period: "Fall 2025",
+    image: "/research/ada-circuit.jpg",
+    githubUrl: "https://github.com/SayebaNasir/CSE350_Analog-to-Digital-to-Analog-Signal-Conversion-and-Playback-System",
+    demoUrl: "https://docs.google.com/document/d/1IeQAs8eVTFnFwpL1Un-VSusexwFW8yaANamj2wXUYRs/mobilebasic",
+    description:
+      "Hardware-level 3-bit Analog-to-Digital-to-Analog signal conversion pipeline built with discrete components: LM324 Flash ADC, SN74HC148 8-to-3 priority encoder, NOT-gate logic-level interfacing, R-2R ladder DAC, LM741 buffer, and low-pass reconstruction filter.",
+    tags: ["Flash ADC", "R-2R DAC", "LM324", "LM741", "SN74HC148", "Signal Processing"],
   },
 ];
 
