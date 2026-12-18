@@ -8,6 +8,8 @@ export const profile = {
   phone: "01713624549",
   linkedin: "https://www.linkedin.com/in/sayebanasir/",
   github: "https://github.com/SayebaNasir",
+  facebook: "https://www.facebook.com/sayebaaa.n",
+  whatsapp: "https://wa.me/sayebanasir?s=p",
   dob: "25 September 2003",
   availability: "Seeking MERN Developer & Software Engineering Internships",
 };

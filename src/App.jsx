@@ -35,6 +35,39 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
+function TypewriterName({ text }) {
+  const [displayed, setDisplayed] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const speed = isDeleting ? 80 : 130;
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayed.length < text.length) {
+          setDisplayed(text.slice(0, displayed.length + 1));
+        } else {
+          setTimeout(() => setIsDeleting(true), 1200);
+        }
+      } else {
+        if (displayed.length > 0) {
+          setDisplayed(text.slice(0, displayed.length - 1));
+        } else {
+          setIsDeleting(false);
+        }
+      }
+    }, speed);
+
+    return () => clearTimeout(timeout);
+  }, [displayed, isDeleting, text]);
+
+  return (
+    <span className="lobster-two-bold bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+      {displayed}
+      <span className="text-cyan-400 animate-pulse">|</span>
+    </span>
+  );
+}
+
 function ProjectMedia({ project }) {
   const imgs = project.images || (project.image ? [project.image] : []);
   const [index, setIndex] = useState(0);
@@ -68,6 +101,67 @@ function ProjectMedia({ project }) {
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       )}
+    </div>
+  );
+}
+
+const BUBBLE_STICKERS = [
+  { src: "/bubbles/b1.jpg", size: "h-12 w-12", dir: -1, delay: "0s" },
+  { src: "/bubbles/b2.jpg", size: "h-14 w-14", dir: 1, delay: "0.3s" },
+  { src: "/bubbles/b3.jpg", size: "h-12 w-12", dir: 1, delay: "0.6s" },
+  { src: "/bubbles/b4.jpg", size: "h-14 w-14", dir: -1, delay: "0.9s" },
+  { src: "/bubbles/b5.jpg", size: "h-12 w-12", dir: 1, delay: "1.2s" },
+  { src: "/bubbles/b6.jpg", size: "h-14 w-14", dir: -1, delay: "0.4s" },
+  { src: "/bubbles/b7.jpg", size: "h-12 w-12", dir: 1, delay: "0.7s" },
+  { src: "/bubbles/b8.jpg", size: "h-14 w-14", dir: -1, delay: "1.0s" },
+  { src: "/bubbles/b9.jpg", size: "h-11 w-11", dir: 1, delay: "1.3s" },
+  { src: "/bubbles/b10.jpg", size: "h-14 w-14", dir: -1, delay: "0.5s" },
+  { src: "/bubbles/b11.jpg", size: "h-12 w-12", dir: 1, delay: "0.8s" },
+];
+
+function ProfileWithBubbles({ name }) {
+  return (
+    <div className="relative shrink-0 my-14 mx-12">
+      <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-400/40 via-sky-500/30 to-fuchsia-500/40 blur-2xl opacity-60" />
+      <div className="relative h-72 w-72 sm:h-80 sm:w-80 md:h-96 md:w-96 overflow-hidden rounded-full border border-cyan-400/30 bg-slate-900 shadow-[0_0_30px_rgba(34,211,238,0.3)]">
+        <img
+          src="/profile.jpg"
+          alt={name}
+          className="h-full w-full object-cover object-top"
+        />
+      </div>
+
+      {BUBBLE_STICKERS.map((b, idx) => {
+        const angle = (idx / BUBBLE_STICKERS.length) * 2 * Math.PI - Math.PI / 2;
+        const radiusPct = idx % 2 === 0 ? 61 : 67;
+        const left = `${50 + radiusPct * Math.cos(angle)}%`;
+        const top = `${50 + radiusPct * Math.sin(angle)}%`;
+
+        return (
+          <div
+            key={b.src}
+            style={{
+              left,
+              top,
+              transform: "translate(-50%, -50%)",
+            }}
+            className="absolute z-20"
+          >
+            <div
+              style={{
+                animationDelay: b.delay,
+              }}
+              className={`animate-float ${b.size} overflow-hidden rounded-full border border-cyan-400/50 bg-white p-1 shadow-lg shadow-cyan-500/20`}
+            >
+              <img
+                src={b.src}
+                alt={`Sticker ${idx + 1}`}
+                className="h-full w-full rounded-full object-contain"
+              />
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -149,6 +243,28 @@ export default function App() {
             >
               <Linkedin className="h-4 w-4" />
             </a>
+            <a
+              href={profile.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="rounded-lg border border-slate-800 p-2 text-slate-400 transition hover:border-cyan-500/50 hover:text-cyan-400"
+            >
+              <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+              </svg>
+            </a>
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="rounded-lg border border-slate-800 p-2 text-slate-400 transition hover:border-cyan-500/50 hover:text-cyan-400"
+            >
+              <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406.016.578.016c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.484.219.563.344.078.125.078.734-.172 1.438z" />
+              </svg>
+            </a>
           </div>
 
           <button
@@ -187,17 +303,14 @@ export default function App() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Hi, I&apos;m{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-                {profile.name}
-              </span>
+              Hi, I&apos;m <TypewriterName text={profile.name} />
             </h1>
 
             <p className="text-xl sm:text-2xl font-medium text-slate-300">
               {profile.role}
             </p>
 
-            <p className="max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed">
+            <p className="caveat-bio max-w-2xl text-xl sm:text-2xl text-slate-300 leading-relaxed">
               {profile.tagline}
             </p>
 
@@ -241,17 +354,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Profile Photo */}
-          <div className="relative shrink-0">
-            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-cyan-400 via-sky-500 to-fuchsia-500 blur-2xl opacity-60 animate-pulse" />
-            <div className="relative h-64 w-64 sm:h-72 sm:w-72 md:h-80 md:w-80 overflow-hidden rounded-3xl bg-slate-900 shadow-[0_0_45px_rgba(34,211,238,0.45)]">
-              <img
-                src="/profile.jpg"
-                alt={profile.name}
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          </div>
+          {/* Profile Photo with Moving Bubbles */}
+          <ProfileWithBubbles name={profile.name} />
         </section>
 
         {/* About & Education */}
