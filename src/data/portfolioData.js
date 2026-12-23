@@ -11,7 +11,7 @@ export const profile = {
   facebook: "https://www.facebook.com/sayebaaa.n",
   whatsapp: "https://wa.me/sayebanasir?s=p",
   dob: "25 September 2003",
-  availability: "Seeking MERN Developer & Software Engineering Internships",
+  availability: "Seeking MERN Developer & Software Engineering related opportunities",
 };
 
 export const education = [
@@ -110,10 +110,34 @@ export const skillCategories = [
 
 export const projects = [
   {
+    title: "GridPulse – EV Charging Network Operations Dashboard",
+    period: "Fall 2026",
+    category: "Full-Stack",
+    liveUrl: "https://gridpulsebysn.vercel.app/",
+    githubUrl: "https://github.com/SayebaNasir/GridPulse",
+    images: [
+      "/projects/gridpulse-2.png",
+      "/projects/gridpulse-3.png",
+      "/projects/gridpulse-4.png",
+      "/projects/gridpulse-5.png",
+      "/projects/gridpulse-6.png",
+      "/projects/gridpulse-1.png",
+    ],
+    summary:
+      "An EV charging network operations dashboard for monitoring Dhaka stations, prioritizing faults, comparing performance, and exploring charging demand.",
+    highlights: [
+      "Presents network health for 40 charging stations across 8 areas, with station status and urgent faults prioritized for dispatch.",
+      "Compares weekly revenue, energy use, and charging sessions, with filters for time periods and areas.",
+      "Includes a demand map and station details with charger status, energy trends, and technician tickets.",
+    ],
+    tech: ["React", "Vite", "Lucide"],
+  },
+  {
     title: "FixNest – Multiple Home Services Marketplace",
     period: "Summer 2026",
     category: "Full-Stack",
     liveUrl: "https://fixnest-mauve.vercel.app",
+    githubUrl: "https://github.com/SayebaNasir/FIXNEST",
     image: "/projects/fixnest.jpg",
     summary:
       "A deployed MERN home-services marketplace with role-based dashboards for homeowners, service providers, and admins.",
@@ -174,6 +198,7 @@ export const projects = [
     period: "Summer 2025",
     category: "Full-Stack",
     liveUrl: "https://rentaride-one.vercel.app",
+    githubUrl: "https://github.com/SayebaNasir/RENT-A-RIDE-CSE470-MERN-project-",
     image: "/projects/rentaride.jpg",
     summary:
       "Full-stack MERN vehicle rental application built as a Software Engineering course project.",
@@ -187,6 +212,7 @@ export const projects = [
     period: "Spring 2025",
     category: "Graphics",
     liveUrl: null,
+    githubUrl: "https://github.com/SayebaNasir/CSE423-PROJECT",
     images: ["/projects/rlgl-1.png", "/projects/rlgl-2.png"],
     summary:
       "A 3D game inspired by Mugunghwa from Squid Game built in Python with PyOpenGL and GLUT.",
@@ -200,6 +226,7 @@ export const projects = [
     period: "Fall 2024",
     category: "Full-Stack",
     liveUrl: null,
+    githubUrl: "https://github.com/SayebaNasir/ANYWHERE-DOOR-CSE370",
     images: [
       "/projects/ad-1.jpg",
       "/projects/ad-2.jpg",
@@ -234,6 +261,7 @@ export const research = [
     title: "Suicide Ideation Detection from Social Media Text",
     type: "NLP Research",
     period: "Fall 2025",
+    githubUrl: "https://github.com/SayebaNasir/CSE427-MACHINE_LEARNING/tree/main/Project",
     description:
       "Compared GloVe with classical ML models against fine-tuned BERT on a dataset of 232,074 Reddit posts. Extending the work with fuzzification on RoBERTa and BanglaBERT and additional Bangla datasets.",
     tags: ["BERT", "RoBERTa", "BanglaBERT", "NLP", "GloVe", "Fuzzification"],
