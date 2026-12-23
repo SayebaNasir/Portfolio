@@ -11,7 +11,7 @@ export const profile = {
   facebook: "https://www.facebook.com/sayebaaa.n",
   whatsapp: "https://wa.me/sayebanasir?s=p",
   dob: "25 September 2003",
-  availability: "Seeking MERN Developer & Software Engineering related opportunities",
+  availability: "Interested in MERN Developer & Software Engineering related opportunities",
 };
 
 export const education = [
