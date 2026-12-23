@@ -77,7 +77,6 @@ export const skillCategories = [
     title: "Machine Learning",
     skills: [
       "CNNs",
-      "GNNs",
       "Autoencoders",
       "Transformers",
       "LSTMs",
